@@ -27,7 +27,7 @@ window.SHOP = {
     "freeFrom": 0
   },
   "legal": {
-    "owner": "Prénom Nom",
+    "owner": "Yaniss Menacer",
     "status": "Micro-entrepreneur",
     "siret": "000 000 000 00000",
     "address": "Adresse, Code postal Ville",
