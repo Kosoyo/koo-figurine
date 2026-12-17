@@ -123,6 +123,8 @@ Shop.ready.then(({ S, CUR, money, esc, r2, $, $$, Cart, shipPrice, thumb, loadSc
     add('return', new URL('merci.html', location.href).href);
     add('cancel_return', location.href.split('#')[0]);
     add('rm', '1');
+    // PayPal prévient le serveur quand le paiement est confirmé -> le stock baisse tout seul
+    if (S.stripe && S.stripe.endpoint) add('notify_url', S.stripe.endpoint.replace(/\/+$/, '') + '/paypal-ipn');
     saveLast(d, tot);
     document.body.appendChild(f); f.submit();
   }
