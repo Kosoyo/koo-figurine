@@ -41,7 +41,7 @@ window.SHOP = {
       "name": "Saber",
       "category": "Anime",
       "price": 20,
-      "stock": 0,
+      "stock": 1,
       "brand": "Banpresto",
       "scale": "",
       "height": "20",
