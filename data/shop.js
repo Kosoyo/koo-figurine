@@ -28,10 +28,10 @@ window.SHOP = {
   },
   "legal": {
     "owner": "Yaniss Menacer",
-    "status": "Micro-entrepreneur",
-    "siret": "000 000 000 00000",
-    "address": "Adresse, Code postal Ville",
-    "vatNote": "TVA non applicable, art. 293 B du CGI",
+    "status": "Particulier",
+    "siret": "",
+    "address": "",
+    "vatNote": "",
     "hosting": "GitHub Pages — GitHub Inc., 88 Colin P Kelly Jr St, San Francisco, CA 94107, États-Unis"
   },
   "products": [
