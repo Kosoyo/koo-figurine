@@ -166,7 +166,7 @@
             <span class="meta">${esc([p.brand, p.scale, p.height].filter(Boolean).join(' · '))}</span>
             <div class="row"><span class="price">${money(p.price)}</span>
               <button class="add" data-add="${esc(p.id)}" ${p.stock <= 0 ? 'disabled' : ''} aria-label="Ajouter au panier">+</button></div></div>
-        </article>`).join('') || '<p class="empty">Aucune figurine ici pour le moment.</p>';
+        </article>`).join('') || (S.products.length ? '<p class="empty">Aucune figurine dans cette catégorie pour le moment.</p>' : '<p class="empty">Les premières figurines arrivent très bientôt.</p>');
     }
     grid.onclick = e => {
       const a = e.target.closest('[data-add]');
@@ -181,6 +181,8 @@
       $('#hero-art').innerHTML = `<div class="frame">${thumb(f)}</div><div class="stamp">Expédié<br>sous 48 h</div>
         <button class="tag" data-id="${esc(f.id)}"><small>À la une</small><b>${esc(f.name)}</b><span>${money(f.price)}</span></button>`;
       $('#hero-art').onclick = e => { const t = e.target.closest('[data-id]'); if (t) openProduct(t.dataset.id); };
+    } else {
+      $('#hero-art').innerHTML = `<div class="frame"><div class="ph"><span>${esc((S.name || '?').trim().charAt(0))}</span></div></div><div class="stamp">Nouveautés<br>bientôt</div>`;
     }
     $$('[data-count-products]').forEach(e => e.textContent = S.products.filter(p => p.stock > 0).length);
 
