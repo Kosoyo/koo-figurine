@@ -252,14 +252,16 @@
           if (!src.startsWith('data:')) continue;
           setState('Envoi des photos… ' + (++n));
           const path = `images/${p.id}-${Date.now().toString(36)}-${i}.jpg`;
-          await putFile(path, src.split(',')[1], 'Photo : ' + p.name);
-          preview[path] = src; p.images[i] = path;
+          const up = await putFile(path, src.split(',')[1], 'Photo : ' + p.name);
+          // lien direct GitHub (figé sur ce commit) : visible tout de suite, sans attendre GitHub Pages
+          const url = `https://raw.githubusercontent.com/${cfg.owner}/${cfg.repo}/${up.commit.sha}/${path}`;
+          preview[url] = src; p.images[i] = url;
         }
       }
       setState('Publication…');
       const res = await putFile('data/shop.js', b64enc(serialize()), 'Mise à jour de la boutique', sha);
       sha = res.content.sha; dirty = false;
-      setState('Publié ✓ — en ligne d\'ici 1 à 2 minutes', 'ok');
+      setState('Publié ✓ — déjà visible sur le site', 'ok');
       renderList();
     } catch (e) {
       setState(e.status === 409 || e.status === 422 ? 'Conflit : la boutique a été modifiée ailleurs. Recharge la page.'
