@@ -36,19 +36,19 @@ window.SHOP = {
   },
   "products": [
     {
+      "images": [],
       "id": "pmxrwp07c",
       "name": "Saber",
       "category": "Anime",
       "price": 20,
-      "stock": 1,
+      "stock": 0,
       "brand": "Banpresto",
       "scale": "",
       "height": "20",
       "condition": "Neuve",
       "description": "",
       "featured": false,
-      "isNew": true,
-      "images": []
+      "isNew": true
     }
   ]
 };
