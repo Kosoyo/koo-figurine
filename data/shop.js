@@ -8,7 +8,7 @@ window.SHOP = {
     "clientId": ""
   },
   "stripe": {
-    "endpoint": ""
+    "endpoint": "https://koo-figurine-paiement.yanissmenacer.workers.dev"
   },
   "shipping": {
     "mondialRelay": {
