@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Commande</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-title="Commande">
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html"><i data-initial></i><span data-shop-name></span></a>
+  <span class="secure"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>Paiement sécurisé</span>
+</div></header>
+
+<main class="wrap">
+  <a class="back" href="index.html">← Continuer mes achats</a>
+  <h1 class="co-title">Finaliser la commande</h1>
+
+  <div id="co-empty" class="empty-cart" hidden><p>Votre panier est vide.</p><a class="btn btn-red" href="index.html">Voir la collection</a></div>
+
+  <div class="co" id="co">
+    <form id="form" novalidate>
+      <div class="step"><h3><b>1</b>Vos coordonnées</h3>
+        <div class="fields">
+          <label class="f">Prénom<input name="first" autocomplete="given-name"></label>
+          <label class="f">Nom<input name="last" autocomplete="family-name"></label>
+          <label class="f">E-mail<input name="email" type="email" autocomplete="email"></label>
+          <label class="f">Téléphone mobile<input name="phone" type="tel" autocomplete="tel" placeholder="06 12 34 56 78"></label>
+        </div>
+      </div>
+
+      <div class="step"><h3><b>2</b>Livraison</h3>
+        <div id="ship-opts"></div>
+        <div id="mr-box" hidden>
+          <p class="hint">Choisissez votre Point Relais : entrez votre code postal puis cliquez sur un point.</p>
+          <div id="mr-zone"></div><input type="hidden" id="mr-target">
+          <div id="mr-picked" class="picked" hidden></div>
+          <div id="mr-manual" hidden>
+            <p class="hint">La carte ne s'est pas chargée. Indiquez votre Point Relais (trouvable sur mondialrelay.fr) :</p>
+            <div class="fields"><label class="f">N° du Point Relais<input name="mrId"></label><label class="f">Nom et ville du point<input name="mrName"></label></div>
+          </div>
+        </div>
+        <div id="ch-box" hidden>
+          <div class="fields">
+            <label class="f full">Adresse<input name="addr1" autocomplete="address-line1"></label>
+            <label class="f full">Complément (bâtiment, étage, digicode…)<input name="addr2" autocomplete="address-line2"></label>
+            <label class="f">Code postal<input name="zip" autocomplete="postal-code" inputmode="numeric" maxlength="5"></label>
+            <label class="f">Ville<input name="city" autocomplete="address-level2"></label>
+          </div>
+          <p class="hint">Livraison en France métropolitaine.</p>
+        </div>
+      </div>
+
+      <div class="step"><h3><b>3</b>Paiement</h3>
+        <div id="pay-opts"></div>
+        <label class="cgv"><input type="checkbox" name="cgv"> <span>J'ai lu et j'accepte les <a href="legal.html#cgv" target="_blank">conditions générales de vente</a>.</span></label>
+        <div id="err" class="err" hidden></div>
+        <div id="pay"></div>
+        <p class="hint" id="pay-hint"></p>
+      </div>
+    </form>
+
+    <aside class="summary">
+      <h3>Récapitulatif</h3>
+      <div id="sum-lines"></div>
+      <dl class="tot">
+        <div><dt>Sous-total</dt><dd id="s-sub"></dd></div>
+        <div><dt>Livraison</dt><dd id="s-ship">—</dd></div>
+        <div class="grand"><dt>Total</dt><dd id="s-tot"></dd></div>
+      </dl>
+    </aside>
+  </div>
+</main>
+
+<script src="js/app.js"></script>
+<script src="js/checkout.js"></script>
+</body>
+</html>
