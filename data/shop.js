@@ -1,7 +1,7 @@
 window.SHOP = {
   "name": "Koo Figurine",
   "tagline": "Figurines de collection choisies une par une, emballées comme des œuvres d'art.",
-  "email": "yanissmenacer@gmail.com",
+  "email": "meliodaske@gmail.com",
   "currency": "EUR",
   "paypal": {
     "email": "yanissmenacer@gmail.com",
