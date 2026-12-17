@@ -25,7 +25,17 @@
   const b64dec = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, '')), c => c.charCodeAt(0)));
   const parseShop = t => JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
   const serialize = () => 'window.SHOP = ' + JSON.stringify(data, null, 2) + ';\n';
-  const putFile = (path, content, message, s) => gh('/contents/' + path, { method: 'PUT', body: JSON.stringify(Object.assign({ message, content, branch: cfg.branch }, s ? { sha: s } : {})) });
+  // auteur des modifications = adresse masquée de GitHub (jamais la vraie dans l'historique public)
+  let who = null;
+  async function whoAmI() {
+    try {
+      const r = await fetch('https://api.github.com/user', { headers: { Authorization: 'Bearer ' + cfg.token, Accept: 'application/vnd.github+json' }, cache: 'no-store' });
+      if (!r.ok) return null;
+      const u = await r.json();
+      return { name: u.login, email: `${u.id}+${u.login}@users.noreply.github.com` };
+    } catch (e) { return null; }
+  }
+  const putFile = (path, content, message, s) => gh('/contents/' + path, { method: 'PUT', body: JSON.stringify(Object.assign({ message, content, branch: cfg.branch }, s ? { sha: s } : {}, who ? { committer: who, author: who } : {})) });
 
   async function loadRemote() {
     const f = await gh('/contents/data/shop.js?ref=' + encodeURIComponent(cfg.branch));
@@ -50,6 +60,7 @@
     $('#go').disabled = true; $('#go').textContent = 'Connexion…';
     try {
       await gh('');
+      who = await whoAmI();
       await loadRemote();
       localStorage.setItem(LS, JSON.stringify(cfg));
       online = true; start();
@@ -129,7 +140,7 @@
         <div class="pt">${p.images[0] ? `<img src="${esc(img(p.images[0]))}" alt="">` : esc((p.name || '?').charAt(0))}</div>
         <div class="pn"><b>${esc(p.name || 'Sans titre')}</b><small>${esc(p.category || 'Sans catégorie')}${p.featured ? ' · À la une' : ''}${p.isNew ? ' · Nouveau' : ''}</small></div>
         <div class="pp">${money(p.price)}</div>
-        <div class="ps"><button data-st="-1" aria-label="Stock moins">−</button><span class="${p.stock > 0 ? '' : 'zero'}">${p.stock > 0 ? p.stock + ' en stock' : 'Épuisé'}</span><button data-st="1" aria-label="Stock plus">+</button></div>
+        <div class="ps"><button data-st="-1" aria-label="Stock moins">−</button><span class="${p.stock > 0 ? '' : 'zero'}">${p.stock > 0 ? p.stock + ' en stock' : 'Sold out'}</span><button data-st="1" aria-label="Stock plus">+</button></div>
         <div class="pa"><button class="ghost" data-edit>Modifier</button><button class="ghost danger" data-del>Supprimer</button></div>
       </div>`).join('') || '<p class="empty">Aucune annonce.</p>';
   }
@@ -264,7 +275,7 @@
       setState('Publié ✓ — déjà visible sur le site', 'ok');
       renderList();
     } catch (e) {
-      setState(e.status === 409 || e.status === 422 ? 'Conflit : la boutique a été modifiée ailleurs. Recharge la page.'
+      setState(e.status === 409 || e.status === 422 ? 'Le stock a changé entre-temps (une vente ?) : recharge la page puis refais ta modification.'
         : e.status === 401 || e.status === 403 ? 'Jeton refusé (expiré ou sans droit d\'écriture).'
         : 'Échec de la publication, réessaie.', 'dirty');
     }
