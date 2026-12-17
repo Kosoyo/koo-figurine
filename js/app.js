@@ -168,7 +168,7 @@
     $('#sort').onchange = e => { sort = e.target.value; render(); };
 
     function badge(p) {
-      if (p.stock <= 0) return '<span class="badge out">Épuisé</span>';
+      if (p.stock <= 0) return '<span class="badge out">Sold out</span>';
       if (p.stock <= 2) return `<span class="badge low">Plus que ${p.stock}</span>`;
       if (p.isNew) return '<span class="badge new">Nouveau</span>';
       return '';
@@ -218,7 +218,7 @@
       const p = find(id); if (!p) return;
       const m = $('#modal'), imgs = p.images || [];
       const specs = [['Marque', p.brand], ['Échelle', p.scale], ['Hauteur', p.height], ['État', p.condition],
-        ['Stock', p.stock > 0 ? p.stock + ' disponible' + (p.stock > 1 ? 's' : '') : 'Épuisé']].filter(x => x[1]);
+        ['Stock', p.stock > 0 ? p.stock + ' disponible' + (p.stock > 1 ? 's' : '') : 'Sold out']].filter(x => x[1]);
       m.innerHTML = `<button class="x" data-close aria-label="Fermer">×</button>
         <div class="m-media"><div class="m-main">${thumb(p)}</div>
           ${imgs.length > 1 ? `<div class="m-thumbs">${imgs.map((s, i) => `<img src="${esc(s)}" data-src="${esc(s)}" class="${i ? '' : 'on'}" alt="">`).join('')}</div>` : ''}</div>
@@ -227,7 +227,7 @@
           <p>${esc(p.description)}</p>
           <dl class="specs">${specs.map(x => `<div><dt>${x[0]}</dt><dd>${esc(x[1])}</dd></div>`).join('')}</dl>
           <div class="buy"><div class="qty"><button data-q="-1" aria-label="Moins">−</button><span id="mq">1</span><button data-q="1" aria-label="Plus">+</button></div>
-            <button class="btn btn-red" id="madd" ${p.stock <= 0 ? 'disabled' : ''}>${p.stock > 0 ? 'Ajouter au panier' : 'Épuisé'}</button></div>
+            <button class="btn btn-red" id="madd" ${p.stock <= 0 ? 'disabled' : ''}>${p.stock > 0 ? 'Ajouter au panier' : 'Sold out'}</button></div>
           <p class="small">Paiement sécurisé : ${esc(payShort)} · Expédition Mondial Relay ou Chronopost</p></div>`;
       let q = 1;
       m.onclick = e => {
