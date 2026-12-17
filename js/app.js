@@ -15,8 +15,26 @@
   const Shop = { $, $$, esc, r2, loadScript };
   window.Shop = Shop;
 
-  // données (anti-cache 30 s pour voir vite les changements faits dans l'admin)
-  Shop.ready = loadScript('data/shop.js?v=' + Math.floor(Date.now() / 30000))
+  // données : lues directement sur GitHub (à jour quelques secondes après « Publier »),
+  // sinon copie du site (GitHub Pages, à jour 1 à 2 min après)
+  function repoFromUrl() {
+    const h = location.hostname;
+    if (!h.endsWith('.github.io')) return null;
+    const seg = location.pathname.split('/').filter(Boolean)[0];
+    return h.split('.')[0] + '/' + (seg && !seg.endsWith('.html') ? seg : h);
+  }
+  function loadData() {
+    const local = () => loadScript('data/shop.js?v=' + Math.floor(Date.now() / 30000));
+    const repo = repoFromUrl();
+    if (!repo || !window.AbortController) return local();
+    const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 3000);
+    return fetch(`https://api.github.com/repos/${repo}/contents/data/shop.js`, { headers: { Accept: 'application/vnd.github.raw' }, cache: 'no-store', signal: ctl.signal })
+      .then(r => { if (!r.ok) throw new Error(r.status); return r.text(); })
+      .then(txt => { window.SHOP = JSON.parse(txt.slice(txt.indexOf('{'), txt.lastIndexOf('}') + 1)); })
+      .catch(() => local())
+      .finally(() => clearTimeout(tm));
+  }
+  Shop.ready = loadData()
     .then(() => { init(); return Shop; })
     .catch(e => { document.body.insertAdjacentHTML('afterbegin', '<p class="err" style="margin:20px">Impossible de charger la boutique. Rechargez la page.</p>'); throw e; });
 
