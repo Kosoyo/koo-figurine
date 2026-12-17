@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Boutique</title>
+<meta name="description" content="Figurines de collection — paiement sécurisé PayPal, livraison Mondial Relay et Chronopost.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,600&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-title="Figurines de collection">
+<div class="announce">Expédition sous <b>48 h</b> · Mondial Relay &amp; Chronopost · Paiement <b data-pay-short>sécurisé</b></div>
+<header class="site"><div class="wrap">
+  <a class="logo" href="index.html"><i data-initial></i><span data-shop-name></span></a>
+  <nav class="main"><a href="#boutique">Boutique</a><a href="#livraison">Livraison</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
+  <button class="cart-btn" data-open-cart>Panier <span class="n" data-cart-count>0</span></button>
+</div></header>
+
+<section class="hero"><div class="wrap">
+  <div>
+    <span class="eyebrow">Figurines de collection</span>
+    <h1>Des pièces qui méritent <em>une vitrine.</em></h1>
+    <p class="lead" data-tagline></p>
+    <div class="hero-ctas"><a class="btn btn-red" href="#boutique">Voir la collection →</a><a class="btn btn-ghost" href="#livraison">Livraison &amp; paiement</a></div>
+    <ul class="proofs"><li><b data-count-products>0</b>figurines dispo</li><li><b>14 j</b>pour changer d'avis</li><li><b>100 %</b>paiement sécurisé</li></ul>
+  </div>
+  <div class="hero-art" id="hero-art"></div>
+</div></section>
+
+<section id="boutique"><div class="wrap">
+  <div class="sec-head">
+    <div><span class="eyebrow">La collection</span><h2>En vitrine en ce moment</h2></div>
+    <div class="tools"><div class="chips" id="chips"></div>
+      <select id="sort" class="sort" aria-label="Trier"><option value="new">Nouveautés</option><option value="asc">Prix croissant</option><option value="desc">Prix décroissant</option></select></div>
+  </div>
+  <div class="grid" id="grid"></div>
+</div></section>
+
+<div class="perks"><div class="wrap perks-grid">
+  <div><span>01</span><h4>Emballage blindé</h4><p>Double carton, calage et boîte d'origine protégée. Elle arrive comme elle est partie.</p></div>
+  <div><span>02</span><h4>Paiement au choix</h4><p>Par <span data-pay-methods></span>. Aucune donnée bancaire ne passe par ce site.</p></div>
+  <div><span>03</span><h4>Expédition rapide</h4><p>Colis déposé sous 48 h ouvrées, numéro de suivi envoyé par e-mail.</p></div>
+  <div><span>04</span><h4>14 jours pour changer d'avis</h4><p>Droit de rétractation de 14 jours à réception du colis.</p></div>
+</div></div>
+
+<section class="ship" id="livraison"><div class="wrap">
+  <span class="eyebrow">Livraison</span>
+  <h2>Deux transporteurs, zéro mauvaise surprise.</h2>
+  <p class="lead">Livraison en France métropolitaine. Vous choisissez au moment de commander.</p>
+  <div class="ship-grid" id="ship-cards"></div>
+  <p class="free-note" id="free-note"></p>
+</div></section>
+
+<section id="faq"><div class="wrap faq">
+  <div><span class="eyebrow">Questions</span><h2>Bon à savoir</h2></div>
+  <div>
+    <details><summary>Comment se passe le paiement ?</summary><p>Vous payez par <span data-pay-methods></span>, sur la page sécurisée de notre prestataire de paiement. Votre commande est confirmée dès le paiement accepté.</p></details>
+    <details><summary>Quand ma commande est-elle expédiée ?</summary><p>Sous 48 h ouvrées après le paiement. Vous recevez le numéro de suivi par e-mail.</p></details>
+    <details><summary>Comment choisir mon Point Relais ?</summary><p>En choisissant Mondial Relay, une carte s'affiche pendant la commande : entrez votre code postal et cliquez sur le point qui vous arrange.</p></details>
+    <details><summary>Dans quel état sont les figurines ?</summary><p>L'état exact (neuve, boîte scellée, ouverte, boîte abîmée…) est indiqué sur chaque fiche. Les photos sont celles de la pièce vendue ou de la pièce neuve.</p></details>
+    <details><summary>Puis-je retourner une figurine ?</summary><p>Oui, vous disposez de 14 jours après réception pour exercer votre droit de rétractation. Les conditions sont détaillées dans les <a href="legal.html#cgv">CGV</a>.</p></details>
+  </div>
+</div></section>
+
+<footer class="site" id="contact"><div class="wrap">
+  <div class="foot">
+    <div><a class="logo" href="index.html"><i data-initial></i><span data-shop-name></span></a><p data-tagline></p></div>
+    <div><h5>Boutique</h5><a href="#boutique">Toutes les figurines</a><a href="#livraison">Livraison</a><a href="#faq">FAQ</a></div>
+    <div><h5>Informations</h5><a href="legal.html#cgv">CGV</a><a href="legal.html#mentions">Mentions légales</a><a href="legal.html#confidentialite">Confidentialité</a></div>
+    <div><h5>Contact</h5><a data-contact-mail href="#"></a><span class="small">Réponse sous 24 h</span></div>
+  </div>
+  <div class="copy">© <span data-year></span> <span data-shop-name></span> · Paiement sécurisé</div>
+</div></footer>
+
+<div class="overlay" id="overlay"></div>
+<aside class="drawer" id="drawer" aria-label="Panier">
+  <header><h3>Votre panier</h3><button class="x" data-close aria-label="Fermer">×</button></header>
+  <div class="items"></div>
+  <footer>
+    <div class="sumrow"><span>Sous-total</span><span data-subtotal></span></div>
+    <p class="small" data-free></p>
+    <a class="btn btn-red go" href="checkout.html">Commander →</a>
+  </footer>
+</aside>
+<div class="modal" id="modal" role="dialog" aria-modal="true"></div>
+
+<script src="js/app.js"></script>
+</body>
+</html>
