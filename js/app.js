@@ -105,6 +105,7 @@
     $$('[data-year]').forEach(e => e.textContent = new Date().getFullYear());
     $$('[data-contact-mail]').forEach(e => { e.textContent = S.email; e.href = 'mailto:' + S.email; });
     $$('[data-legal]').forEach(e => e.textContent = (S.legal || {})[e.dataset.legal] || '—');
+    $$('[data-legal-line]').forEach(e => e.hidden = !(S.legal || {})[e.dataset.legalLine]); // champ vide = ligne masquée
     const upd = () => $$('[data-cart-count]').forEach(e => e.textContent = Cart.count());
     upd();
     document.addEventListener('cart', upd);
