@@ -95,7 +95,7 @@ select.sort{width:auto;font:inherit;font-size:14px;border:1.5px solid var(--line
 .perks{padding:10px 0 72px}
 .perks-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1.5px solid var(--ink)}
 .perks-grid>div{padding:24px 22px 0 0}
-.perks-grid span{font:italic 600 15px var(--serif);color:var(--red)}
+.perks-grid>div>span{font:italic 600 15px var(--serif);color:var(--red)}
 .perks-grid h4{font:600 19px var(--serif);margin:6px 0}
 .perks-grid p{margin:0;color:var(--muted);font-size:14px}
 
