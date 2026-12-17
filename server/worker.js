@@ -21,8 +21,18 @@ export default {
 
     try {
       const body = await req.json();
-      const t = await (await fetch(site + 'data/shop.js?v=' + Date.now(), { cf: { cacheTtl: 0 } })).text();
-      const shop = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
+      // catalogue officiel : GitHub directement (à jour tout de suite), sinon copie du site
+      const u = new URL(site);
+      const repo = u.hostname.split('.')[0] + '/' + (u.pathname.split('/').filter(Boolean)[0] || u.hostname);
+      const parse = t => JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1));
+      let shop;
+      try {
+        const r = await fetch(`https://api.github.com/repos/${repo}/contents/data/shop.js`, { headers: { Accept: 'application/vnd.github.raw', 'User-Agent': 'boutique-paiement' } });
+        if (!r.ok) throw 0;
+        shop = parse(await r.text());
+      } catch (e) {
+        shop = parse(await (await fetch(site + 'data/shop.js?v=' + Date.now(), { cf: { cacheTtl: 0 } })).text());
+      }
       const cur = (shop.currency || 'EUR').toLowerCase();
       const items = Array.isArray(body.items) ? body.items.slice(0, 50) : [];
       if (!items.length) return json({ error: 'Panier vide.' }, 400);
